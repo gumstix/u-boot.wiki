@@ -8,18 +8,18 @@ First you have to set the configuration for your Gumstix board:
 
 For Overo
 ```
-make omap3_overo_config
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap3_overo_config
 ```
 
 For Duovero
 ```
-make omap4_duovero_config
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4_duovero_config
 ```
 
 For Pepper
 
 ```
-make am335x_pepper_config
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- am335x_pepper_config
 ```
 
 Now we can build
