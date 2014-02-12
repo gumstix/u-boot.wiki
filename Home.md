@@ -40,7 +40,7 @@ To get 4.3 inch touch screen working on Overo:
 
 To get DVI/HDMI screen working on Overo:
 ```
-setenv defaultdisplay dvi
+  setenv defaultdisplay dvi
   setenv nandargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${nandroot} rootfstype=${nandrootfstype}'
   setenv mmcargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}'
   setenv dvimode 1280x1024MR-24@60
