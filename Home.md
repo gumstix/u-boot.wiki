@@ -1,1 +1,47 @@
 Welcome to the u-boot wiki!
+## U-Boot
+
+### Compile U-Boot
+Following steps will let you manually compile U-Boot. 
+
+First you have to set the configuration for your Gumstix board:
+
+For Overo
+```
+make omap3_overo_config
+```
+
+For Duovero
+```
+make omap4_duovero_config
+```
+
+For Pepper
+
+```
+make am335x_pepper_config
+```
+
+Now we can build
+
+``` 
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all -j4
+```
+
+### U-Boot Commands
+
+To get 4.3 inch touch screen working on Overo:
+```
+  setenv defaultdisplay lcd43
+  setenv nandargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=lcd43:${dvimode} omapdss.def_disp=${defaultdisplay} root=${nandroot} rootfstype=${nandrootfstype}'
+  setenv mmcargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=lcd43:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}'
+  setenv dvimode 480x272MR-24@60 
+```
+
+TO get DVI/HDMI screen working on Overo:
+```
+setenv defaultdisplay dvi
+  setenv nandargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${nandroot} rootfstype=${nandrootfstype}'
+  setenv mmcargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}'
+  setenv dvimode 1280x1024MR-24@60
+```
