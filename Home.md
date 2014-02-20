@@ -43,7 +43,7 @@ To get DVI/HDMI screen working on Overo:
   setenv defaultdisplay dvi
   setenv nandargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${nandroot} rootfstype=${nandrootfstype}'
   setenv mmcargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}'
-  setenv dvimode 1280x1024MR-24@60
+  setenv dvimode 1280x1024MR-24@60 
 ```
 
 To save the environment variables you have set above, run the following: 
