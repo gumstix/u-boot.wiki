@@ -28,7 +28,9 @@ Now we can build
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all -j4
 ```
 
-### U-Boot Commands
+### U-Boot Commands 
+
+The following was tested on u-boot 2013-10
 
 To get 4.3 inch touch screen working on Overo:
 ```
@@ -53,16 +55,9 @@ To save the environment variables you have set above, run the following:
 
 To get DVI/HDMI screen working on Duovero,  use uEnv.txt (Duovero doesn't have NAND to save the environment variables): 
 ```
-   console=ttyO2,115200n8
-   mpurate=auto
-   vram=12M
-   defaultdisplay=dvi
-   loadaddr=0x80200000
-   mmcroot=/dev/mmcblk0p2 rw
-   mmcrootfstype=ext3 rootwait
-   mmcargs=setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram}    omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}
    mmcboot=echo Booting from mmc (uEnv.txt configuration) ...; run mmcargs; bootm ${loadaddr}
-   loaduimagefat=fatload mmc ${mmcdev} ${loadaddr} uImage
+loaduimagefat=fatload mmc ${mmcdev} ${loadaddr} uImage
    uenvcmd=run loaduimagefat; run mmcboot
+
 ```
 Unless you save the environment variables, the next time you boot your changes will have disappeared.
