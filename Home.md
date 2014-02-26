@@ -46,7 +46,7 @@ To get DVI/HDMI screen working on Overo:
   setenv dvimode 1280x1024MR-24@60 
 ```
 
-To get DVI/HDMI screen working on Duovero, create a file named uEnv.txt with below and place it in boot partition: 
+To get DVI/HDMI screen working on Duovero,  use uEnv.txt: 
 ```
 console=ttyO2,115200n8
 mpurate=auto
