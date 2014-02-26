@@ -56,7 +56,7 @@ To save the environment variables you have set above, run the following:
 To get DVI/HDMI screen working on Duovero,  use uEnv.txt (Duovero doesn't have NAND to save the environment variables): 
 ```
    mmcboot=echo Booting from mmc (uEnv.txt configuration) ...; run mmcargs; bootm ${loadaddr}
-loaduimagefat=fatload mmc ${mmcdev} ${loadaddr} uImage
+   loaduimagefat=fatload mmc ${mmcdev} ${loadaddr} uImage
    uenvcmd=run loaduimagefat; run mmcboot
 
 ```
