@@ -46,6 +46,22 @@ To get DVI/HDMI screen working on Overo:
   setenv dvimode 1280x1024MR-24@60 
 ```
 
+To get DVI/HDMI screen working on Duovero, create a file named uEnv.txt with below and place it in boot partition: 
+```
+console=ttyO2,115200n8
+mpurate=auto
+vram=12M
+defaultdisplay=dvi
+loadaddr=0x80200000
+mmcroot=/dev/mmcblk0p2 rw
+mmcrootfstype=ext3 rootwait
+mmcargs=setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}
+mmcboot=echo Booting from mmc (uEnv.txt configuration) ...; run mmcargs; bootm ${loadaddr}
+loaduimagefat=fatload mmc ${mmcdev} ${loadaddr} uImage
+uenvcmd=run loaduimagefat; run mmcboot
+```
+
+
 To save the environment variables you have set above, run the following: 
 ```
   saveenv
