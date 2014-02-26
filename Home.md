@@ -48,17 +48,17 @@ To get DVI/HDMI screen working on Overo:
 
 To get DVI/HDMI screen working on Duovero,  use uEnv.txt: 
 ```
-console=ttyO2,115200n8
-mpurate=auto
-vram=12M
-defaultdisplay=dvi
-loadaddr=0x80200000
-mmcroot=/dev/mmcblk0p2 rw
-mmcrootfstype=ext3 rootwait
-mmcargs=setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}
-mmcboot=echo Booting from mmc (uEnv.txt configuration) ...; run mmcargs; bootm ${loadaddr}
-loaduimagefat=fatload mmc ${mmcdev} ${loadaddr} uImage
-uenvcmd=run loaduimagefat; run mmcboot
+   console=ttyO2,115200n8
+   mpurate=auto
+   vram=12M
+   defaultdisplay=dvi
+   loadaddr=0x80200000
+   mmcroot=/dev/mmcblk0p2 rw
+   mmcrootfstype=ext3 rootwait
+   mmcargs=setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram}    omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}
+   mmcboot=echo Booting from mmc (uEnv.txt configuration) ...; run mmcargs; bootm ${loadaddr}
+   loaduimagefat=fatload mmc ${mmcdev} ${loadaddr} uImage
+   uenvcmd=run loaduimagefat; run mmcboot
 ```
 
 
