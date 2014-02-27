@@ -19,7 +19,7 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4_duovero_config
 For Pepper
 
 ```
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- am335x_pepper_config
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- pepper_config
 ```
 
 Now we can build
