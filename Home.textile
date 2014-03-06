@@ -52,6 +52,7 @@ To save the environment variables you have set above, run the following:
 ```
   saveenv
 ```
+Unless you save the environment variables, the next time you boot your changes will have disappeared.
 
 To get DVI/HDMI screen working on Duovero,  use uEnv.txt (Duovero doesn't have NAND to save the environment variables): 
 ```
@@ -60,4 +61,3 @@ To get DVI/HDMI screen working on Duovero,  use uEnv.txt (Duovero doesn't have N
    uenvcmd=run loaduimagefat; run mmcboot
 
 ```
-Unless you save the environment variables, the next time you boot your changes will have disappeared.
