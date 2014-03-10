@@ -68,4 +68,5 @@ You can find the default values of U-Boot environment variables in the header fi
 [Overo U-Boot 2013-10](https://github.com/gumstix/u-boot/blob/v2013.10/include/configs/omap3_overo.h#L163-L206)
 
 [DuoVero U-Boot 2013-10](https://github.com/gumstix/u-boot/blob/v2013.10/include/configs/omap4_common.h#L133-L174)
+
 [Pepper U-Boot 2013-10](https://github.com/gumstix/u-boot/blob/v2013.10/include/configs/pepper.h#L56-L92)
