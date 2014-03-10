@@ -59,7 +59,6 @@ To get DVI/HDMI screen working on Duovero,  use uEnv.txt (Duovero doesn't have N
    mmcboot=echo Booting from mmc (uEnv.txt configuration) ...; run mmcargs; bootm ${loadaddr}
    loaduimagefat=fatload mmc ${mmcdev} ${loadaddr} uImage
    uenvcmd=run loaduimagefat; run mmcboot
-
 ```
 
 ### Default U-Boot Environment Variable Values
