@@ -29,7 +29,7 @@ For Pepper
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- pepper_config
 ```
 
-Now we can build
+Now we can build the u-boot and MLO binaries
 
 ``` 
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all -j4
