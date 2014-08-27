@@ -20,7 +20,7 @@ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap3_overo_config
 
 For Duovero
 ```
-make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- omap4_duovero_config
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- duovero_config
 ```
 
 For Pepper
