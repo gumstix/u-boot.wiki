@@ -5,7 +5,7 @@ Welcome to the u-boot wiki!
 Currently the source in this repository is outdated. However, Gumstix U-Boot is up-streamed regularly. So please clone from the official U-Boot repository like below:
 
 ```
-git-clone git://www.denx.de/git/u-boot.git u-boot 
+git clone git://www.denx.de/git/u-boot.git u-boot 
 ``` 
 
 ### Compile U-Boot
