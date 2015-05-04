@@ -2,10 +2,10 @@ Welcome to the u-boot wiki!
 ## U-Boot
 
 ### Getting U-Boot
-Currently the source in this repository is outdated. However, Gumstix U-Boot is up-streamed regularly. So please clone from the official U-Boot repository like below:
+Git clone this repository to get the latest Gumstix updates in u-boot. We are up to date with the mainline u-boot - v2015.04
 
 ```
-git clone git://www.denx.de/git/u-boot.git u-boot 
+git clone git@github.com:gumstix/u-boot.git 
 ``` 
 
 ### Compile U-Boot
@@ -33,39 +33,6 @@ Now we can build the u-boot and MLO binaries
 
 ``` 
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- all -j4
-```
-
-### U-Boot Commands 
-
-The following was tested on u-boot 2013-10
-
-To get 4.3 inch touch screen working on Overo:
-```
-  setenv defaultdisplay lcd43
-  setenv nandargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=lcd43:${dvimode} omapdss.def_disp=${defaultdisplay} root=${nandroot} rootfstype=${nandrootfstype}'
-  setenv mmcargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=lcd43:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}'
-  setenv dvimode 480x272MR-24@60 
-```
-
-To get DVI/HDMI screen working on Overo:
-```
-  setenv defaultdisplay dvi
-  setenv nandargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${nandroot} rootfstype=${nandrootfstype}'
-  setenv mmcargs 'setenv bootargs console=${console} ${optargs} mpurate=${mpurate} vram=${vram} omapfb.mode=dvi:${dvimode} omapdss.def_disp=${defaultdisplay} root=${mmcroot} rootfstype=${mmcrootfstype}'
-  setenv dvimode 1280x1024MR-24@60 
-```
-
-To save the environment variables you have set above, run the following: 
-```
-  saveenv
-```
-Unless you save the environment variables, the next time you boot your changes will have disappeared.
-
-To get DVI/HDMI screen working on Duovero,  use uEnv.txt (Duovero doesn't have NAND to save the environment variables): 
-```
-   mmcboot=echo Booting from mmc (uEnv.txt configuration) ...; run mmcargs; bootm ${loadaddr}
-   loaduimagefat=fatload mmc ${mmcdev} ${loadaddr} uImage
-   uenvcmd=run loaduimagefat; run mmcboot
 ```
 
 ### Default U-Boot Environment Variable Values
