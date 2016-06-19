@@ -5,7 +5,7 @@ Welcome to the u-boot wiki!
 Git clone this repository to get the latest Gumstix updates in u-boot. We are up to date with the mainline u-boot - v2015.04
 
 ```
-git clone git@github.com:gumstix/u-boot.git 
+git clone git@github.com/gumstix/u-boot.git 
 ``` 
 
 ### Compile U-Boot
